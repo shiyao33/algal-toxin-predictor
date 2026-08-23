@@ -1,0 +1,15 @@
+# Streamlit 服务配置（云端部署 / 本地运行通用）
+[server]
+headless = true
+port = 8501
+enableCORS = false
+enableXsrfProtection = false
+# 上传 CSV 大小限制 50MB
+maxUploadSize = 50
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#00d4ff"

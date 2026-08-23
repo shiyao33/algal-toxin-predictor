@@ -1,0 +1,8 @@
+# 依赖说明：本地 Windows 安装与云端 Linux 安装均适用
+# torch 通过 pytorch.org CPU 源安装：体积小（~200MB vs CUDA 版 2GB+），云端部署快
+--extra-index-url https://download.pytorch.org/whl/cpu
+streamlit>=1.32
+pandas>=2.0
+numpy>=1.24
+plotly>=5.18
+torch>=2.0

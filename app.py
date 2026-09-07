@@ -1,4 +1,4 @@
-"""基于深度学习的藻毒素浓度预测系统 V1.1 —— GUI 主程序
+"""基于深度学习的藻毒素浓度预测系统 V1.0 —— GUI 主程序
 
 运行方式：
     streamlit run app.py
@@ -278,7 +278,7 @@ st.markdown(
     <span class="chip">数据源 · 水质时序</span>
   </div>
   <div>
-    <span class="chip">SYS-ID · ATP-V1.1</span>
+    <span class="chip">SYS-ID · ATP-V1.0</span>
     <span class="chip">PyTorch {_torch_v}</span>
   </div>
 </div>
@@ -286,7 +286,7 @@ st.markdown(
   <h1>基于深度学习的藻毒素浓度预测系统</h1>
   <div class="sub">MULTI-VARIATE WATER-QUALITY TIME-SERIES &nbsp;·&nbsp;
      LSTM/GRU DEEP PREDICTION &nbsp;·&nbsp; WHO RISK WARNING</div>
-  <div class="status">SYSTEM ONLINE · V1.1 · READY</div>
+  <div class="status">SYSTEM ONLINE · V1.0 · READY</div>
 </div>
 """,
     unsafe_allow_html=True,

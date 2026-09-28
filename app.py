@@ -654,7 +654,7 @@ with tabs[3]:
             c1.metric("预测峰值浓度", f"{s['峰值浓度 (μg/L)']} μg/L")
             c2.metric("峰值日期", s["峰值日期"])
             c3.metric("超过阈值天数", f"{s['超过阈值天数']} 天")
-            c4.metric("高风险天数", f"{s['高风险天数 (≥10μg/L)']} 天")
+            c4.metric("高风险天数", f"{s['高风险天数 (≥0.4μg/L)']} 天")
             st.markdown(
                 '<div class="panel-title">逐日预测与预警等级 · DAILY FORECAST</div>',
                 unsafe_allow_html=True,
@@ -697,7 +697,7 @@ with tabs[4]:
             lines.append("## 未来预测与预警")
             lines.append(f"- 预测峰值：{s['峰值浓度 (μg/L)']} μg/L（{s['峰值日期']}）")
             lines.append(f"- 超过阈值（{fc['threshold']} μg/L）天数：{s['超过阈值天数']}")
-            lines.append(f"- 高风险天数：{s['高风险天数 (≥10μg/L)']}")
+            lines.append(f"- 高风险天数：{s['高风险天数 (≥0.4μg/L)']}")
         report = "\n".join(lines)
         st.markdown(report)
         st.download_button(

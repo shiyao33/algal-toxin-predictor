@@ -13,15 +13,15 @@ def inverse_target_array(scaler, scaled_vals, target_idx: int = -1):
 
 
 def warn_level(value: float):
-    """基于 WHO 指南值（MC-LR 饮用水限值 1 μg/L）进行风险分级。
+    """参考 WHO 饮用水 MC-LR 限值（1 μg/L），结合水源地管理需求制定更严格的内部分级阈值进行风险分级。
 
     返回 (等级文本, 颜色代码)。
     """
-    if value < 1.0:
+    if value < 0.1:
         return "Ⅰ 级 · 正常", "#1D9E75"
-    if value < 10.0:
+    if value < 0.2:
         return "Ⅱ 级 · 关注", "#EF9F27"
-    if value < 100.0:
+    if value < 0.4:
         return "Ⅲ 级 · 警戒", "#E24B4A"
     return "Ⅳ 级 · 高风险", "#A32D2D"
 
@@ -71,7 +71,7 @@ def summarize_forecast(dates, values, threshold: float = 1.0) -> dict:
     levels = [warn_level(v) for v in values]
     n_days = len(values)
     n_alert = sum(1 for v in values if v >= threshold)
-    n_warning = sum(1 for v in values if v >= 10.0)
+    n_warning = sum(1 for v in values if v >= 0.4)
     peak_idx = int(np.argmax(values))
     return {
         "预测天数": n_days,
@@ -79,5 +79,5 @@ def summarize_forecast(dates, values, threshold: float = 1.0) -> dict:
         "峰值日期": str(dates[peak_idx].date()),
         "峰值等级": levels[peak_idx][0],
         "超过阈值天数": n_alert,
-        "高风险天数 (≥10μg/L)": n_warning,
+        "高风险天数 (≥0.4μg/L)": n_warning,
     }

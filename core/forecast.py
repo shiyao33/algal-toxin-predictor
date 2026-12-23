@@ -13,7 +13,7 @@ def inverse_target_array(scaler, scaled_vals, target_idx: int = -1):
 
 
 def warn_level(value: float):
-    """参考 WHO 饮用水 MC-LR 限值（1 μg/L），结合水源地管理需求制定更严格的内部分级阈值进行风险分级。
+    """按内部分级阈值对 MC-LR 浓度进行风险分级。
 
     返回 (等级文本, 颜色代码)。
     """
@@ -41,8 +41,7 @@ def recursive_forecast(
 ) -> np.ndarray:
     """以最近 window 天的原始尺度数据为起点，递归滚动预测未来 n_steps 天。
 
-    假设：预测期内各外生特征保持在最近观测值水平（外生特征平稳假设），
-    仅目标变量随预测滚动更新，逐日滑窗递推。
+    预测期内各外生特征保持最近观测值，仅目标变量随预测滚动更新，逐日滑窗递推。
     """
     window, n_cols = recent_window_raw.shape
     target_idx = n_cols - 1

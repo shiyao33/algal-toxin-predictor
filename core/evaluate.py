@@ -89,7 +89,7 @@ def plot_loss(history: dict):
 
 
 def plot_residuals(y_true, y_pred):
-    """残差分布图（测试集）。"""
+    """残差分布图。"""
     resid = np.asarray(y_true) - np.asarray(y_pred)
     fig = make_subplots(rows=1, cols=2, subplot_titles=("残差时序", "残差直方图"))
     fig.add_trace(

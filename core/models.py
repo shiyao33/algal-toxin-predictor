@@ -56,10 +56,10 @@ class TCNModel(nn.Module):
     """时序卷积网络：因果卷积 + 残差连接"""
     def __init__(self, n_features: int, window: int, hidden: int = 64):
         super().__init__()
-        # 1. 因果卷积块（kernel=3, padding=kernel-1 保证输出长度不变）
+        # 1. 因果卷积块
         self.conv1 = nn.Conv1d(n_features, hidden, kernel_size=3, padding=2)
         self.conv2 = nn.Conv1d(hidden, hidden, kernel_size=3, padding=2)
-        # 2. 降维投影（残差连接需要维度一致）
+        # 2. 降维投影
         self.residual = nn.Conv1d(n_features, hidden, kernel_size=1)
         self.head = nn.Linear(hidden, 1)
 
@@ -93,7 +93,7 @@ def train_torch_model(
     seed: int = 42,
     device: str = "cpu",
 ):
-    """小批量梯度下降训练（Adam 优化器 + MSE 损失），返回训练损失历史。"""
+    """小批量梯度下降训练，返回训练损失历史。"""
     torch.manual_seed(seed)
     np.random.seed(seed)
     model.to(device)
@@ -138,7 +138,7 @@ def predict_torch(model: nn.Module, X: np.ndarray, device: str = "cpu") -> np.nd
 
 
 class LinearBaseline:
-    """numpy 最小二乘线性回归基线模型（带截距）。"""
+    """numpy 最小二乘线性回归基线模型。"""
 
     def fit(self, X: np.ndarray, y: np.ndarray):
         A = np.column_stack([np.ones(len(X)), X])

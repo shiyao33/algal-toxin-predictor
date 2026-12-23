@@ -28,12 +28,12 @@ def test_make_sequences_shape():
 
 def test_warn_level_boundaries():
     """预警四级边界值准确"""
-    assert warn_level(0.99)[0] == "Ⅰ 级 · 正常"
-    assert warn_level(1.0)[0] == "Ⅱ 级 · 关注"
-    assert warn_level(9.99)[0] == "Ⅱ 级 · 关注"
-    assert warn_level(10.0)[0] == "Ⅲ 级 · 警戒"
-    assert warn_level(99.99)[0] == "Ⅲ 级 · 警戒"
-    assert warn_level(100.0)[0] == "Ⅳ 级 · 高风险"
+    assert warn_level(0.09)[0] == "Ⅰ 级 · 正常"
+    assert warn_level(0.1)[0] == "Ⅱ 级 · 关注"
+    assert warn_level(0.19)[0] == "Ⅱ 级 · 关注"
+    assert warn_level(0.2)[0] == "Ⅲ 级 · 警戒"
+    assert warn_level(0.39)[0] == "Ⅲ 级 · 警戒"
+    assert warn_level(0.4)[0] == "Ⅳ 级 · 高风险"
 
 
 def test_lstm_forward_shape():
@@ -44,7 +44,7 @@ def test_lstm_forward_shape():
 
 
 def test_tcn_forward_shape():
-    """TCN 前向输出 (batch, 1)，覆盖你刚实现的模型"""
+    """TCN 前向输出形状"""
     m = TCNModel(n_features=8, window=14)
     out = m(torch.randn(4, 14, 8))
     assert out.shape == (4, 1)
@@ -58,7 +58,7 @@ def test_mlp_forward_shape():
 
 
 def test_outlier_removal():
-    """3σ 异常值剔除后均值应回到正常范围"""
+    """MAD 离群值替换后均值应回到正常范围"""
     from core.data import preprocess
     # 构造有1 个明显离群值的数据
     df = pd.DataFrame({

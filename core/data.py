@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-# 默认特征列与目标列（演示数据）
+# 默认特征列与目标列
 FEATURE_COLS = [
     "水温(℃)",
     "pH",
@@ -17,10 +17,10 @@ TARGET_COL = "MC-LR(μg/L)"
 
 
 class MinMaxScaler:
-    """极简最小-最大归一化器（numpy 实现，兼容无 sklearn 环境）。
+    """最小-最大归一化器。
 
     仅提供 fit / transform / inverse_transform 三个接口，
-    归一化参数由 fit 阶段确定（通常仅用训练集拟合，防止数据泄漏）。
+    归一化参数由 fit 阶段确定。
     """
 
     def fit(self, X):
@@ -40,7 +40,7 @@ class MinMaxScaler:
 
 
 def generate_demo_data(n_days: int = 1095, seed: int = 42) -> pd.DataFrame:
-    """按季节规律 + 水华暴发事件 + 随机噪声构造水质时序演示数据。
+    """构造水质时序演示数据。
 
     数据机理：
     - 水温、pH、溶解氧等按年周期（365 天）正弦规律波动；
@@ -81,7 +81,7 @@ def generate_demo_data(n_days: int = 1095, seed: int = 42) -> pd.DataFrame:
 
     chla = np.clip(chla, 2.0, 160.0)
 
-    # MC-LR：由叶绿素 a 与温度因子驱动（信号主导，便于模型学习）
+    # MC-LR：由叶绿素 a 与温度因子驱动
     temp_factor = np.clip(temp / 25.0, 0.8, 1.3)
     mc = 0.18 + 0.012 * chla * temp_factor + rng.normal(0.0, 0.05, n_days)
     mc = np.clip(mc, 0.03, 30.0)
@@ -109,7 +109,7 @@ def load_csv(file_bytes, encoding: str = "utf-8") -> pd.DataFrame:
 
 
 def preprocess(df: pd.DataFrame, date_col: str, numeric_cols) -> pd.DataFrame:
-    """数据预处理：日期解析、排序去重、缺失值插补、3σ 异常值剔除。"""
+    """数据预处理：日期解析、排序去重、缺失值插补、MAD 离群值替换。"""
     df = df.copy()
     if date_col in df.columns:
         df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
@@ -118,12 +118,12 @@ def preprocess(df: pd.DataFrame, date_col: str, numeric_cols) -> pd.DataFrame:
     for c in numeric_cols:
         if c in df.columns:
             df[c] = pd.to_numeric(df[c], errors="coerce")
-            # 缺失值线性插补（pandas 3.0 兼容写法）
+            # 缺失值线性插补
             df[c] = (
                 df[c].interpolate(method="linear")
                 .bfill().ffill()
             )
-            # 稳健离群值检测：中位数 ± 3×MAD（克服经典 3σ 对单点极端值不敏感的缺陷）
+            # 稳健离群值检测：中位数 ± 3×MAD
             median = df[c].median()
             mad = (df[c] - median).abs().median()
             if mad > 0:

@@ -13,7 +13,7 @@ def make_lag_features(
     后续列为各输入特征的滞后特征与目标滚动统计。
     """
     out = df.copy()
-    # 目标变量滞后特征（线性基线 / 历史均值基线直接取前 window 列）
+    # 目标变量滞后特征
     target_lag_cols = []
     for lag in range(1, window + 1):
         col = f"{target_col}_lag{lag}"
@@ -31,7 +31,7 @@ def make_lag_features(
 
 
 def make_sequences(values: np.ndarray, window: int):
-    """将 (n, F+1) 的时序矩阵（最后一列为目标变量）切分为监督学习样本。
+    """将时序矩阵切分为监督学习样本。
 
     返回 X: (n-window, window, F+1), y: (n-window,)。
     """

@@ -52,7 +52,6 @@ from core.models import (
 
 st.set_page_config(page_title="藻毒素浓度预测系统", page_icon="💧", layout="wide")
 
-# ---------------------------------------------------------------- 暗色大屏主题
 st.markdown(
     """
 <style>
@@ -63,7 +62,6 @@ st.markdown(
     }
     header[data-testid="stHeader"] { background: transparent; }
 
-    /* 侧边栏 */
     section[data-testid="stSidebar"] {
         background: linear-gradient(180deg, #0a1e3f 0%, #061327 100%);
         border-right: 1px solid rgba(0, 212, 255, 0.25);
@@ -75,7 +73,6 @@ st.markdown(
         box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
     }
 
-    /* 顶部信息条 */
     .topbar { display: flex; justify-content: space-between; align-items: center;
               background: linear-gradient(90deg, rgba(13,36,69,0.85), rgba(13,36,69,0.95));
               border: 1px solid rgba(0, 212, 255, 0.3);
@@ -87,7 +84,6 @@ st.markdown(
     .topbar .ok { background: rgba(79,240,161,0.15); color: #4ff0a1;
                   border-color: rgba(79,240,161,0.4); }
 
-    /* 主标题大屏（带四角装饰） */
     .hero {
         background: linear-gradient(135deg, rgba(13,36,69,0.75) 0%,
                     rgba(13, 36, 69, 0.45) 100%);
@@ -125,14 +121,12 @@ st.markdown(
                             animation: pulse 1.4s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
 
-    /* 面板标题（霓虹小标） */
     .panel-title {
         color: #00d4ff; font-size: 14px; font-weight: 600; letter-spacing: 1px;
         margin: 0 0 10px 0; display: flex; align-items: center;
     }
     .panel-title::before { content: '■'; margin-right: 6px; color: #00d4ff; font-size: 10px; }
 
-    /* 指标卡 */
     [data-testid="stMetric"], div.stMetric {
         background: linear-gradient(135deg, rgba(13, 36, 69, 0.7) 0%,
                     rgba(13, 36, 69, 0.4) 100%) !important;
@@ -156,7 +150,6 @@ st.markdown(
         color: #4ff0a1 !important;
     }
 
-    /* 选项卡 */
     .stTabs [data-baseweb="tab-list"] {
         background: rgba(13, 36, 69, 0.5);
         border: 1px solid rgba(0, 212, 255, 0.25);
@@ -174,26 +167,22 @@ st.markdown(
     }
     .stTabs [data-baseweb="tab-highlight"] { display: none; }
 
-    /* 标题 */
     h1, h2, h3, [data-testid="stSubheader"] h2, [data-testid="stSubheader"] h3 {
         color: #00d4ff !important; font-weight: 600 !important;
     }
 
-    /* 表格 */
     .stDataFrame, [data-testid="stDataFrame"] {
         background: rgba(13, 36, 69, 0.5) !important;
         border: 1px solid rgba(0, 212, 255, 0.25) !important;
         border-radius: 8px;
     }
 
-    /* 图表容器 */
     [data-testid="stPlot"], div.stPlot {
         background: rgba(13, 36, 69, 0.4) !important;
         border: 1px solid rgba(0, 212, 255, 0.2) !important;
         border-radius: 8px; padding: 6px;
     }
 
-    /* 分割线 & 提示 */
     hr { border-color: rgba(0, 212, 255, 0.2) !important; }
     [data-testid="stCaption"] { color: #7ec3e1 !important; }
     .stAlert { background: rgba(13, 36, 69, 0.6) !important;
@@ -202,7 +191,6 @@ st.markdown(
     .level-card { border-radius: 10px; padding: 12px 16px; color: #fff; margin-bottom: 8px;
                   border: 1px solid rgba(0, 212, 255, 0.5); }
 
-    /* 按钮（主按钮与次按钮） */
     .stButton > button {
         background: linear-gradient(135deg, rgba(0, 212, 255, 0.2),
                     rgba(24, 95, 165, 0.3)) !important;
@@ -211,16 +199,12 @@ st.markdown(
     }
     .stButton > button:hover { box-shadow: 0 0 12px rgba(0, 212, 255, 0.5); }
 
-    /* Markdown 文本 */
     [data-testid="stMarkdownContainer"] p { color: #c8e3f5; }
 
-    /* ===================== 移动端响应式适配（手机/平板） ===================== */
     @media (max-width: 820px) {
-        /* 主内容区边距压缩，扩大可视面积 */
         .block-container, [data-testid="stMainBlockContainer"] {
             padding: 0.6rem 0.8rem 2rem !important;
         }
-        /* 横向分栏一律纵向堆叠：图表、控件在手机上单列全宽显示 */
         div[data-testid="stHorizontalBlock"] {
             flex-direction: column !important;
             gap: 10px !important;
@@ -230,13 +214,11 @@ st.markdown(
             flex: 1 1 auto !important;
             min-width: 100% !important;
         }
-        /* 指标卡分栏改为 2×2 网格，紧凑省屏 */
         div[data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {
             display: grid !important;
             grid-template-columns: 1fr 1fr !important;
             gap: 8px !important;
         }
-        /* 主标题与顶部信息条压缩 */
         .hero { padding: 14px 12px !important; margin-bottom: 10px !important; }
         .hero h1 { font-size: 20px !important; letter-spacing: 1px !important; }
         .hero .sub { font-size: 10px !important; letter-spacing: 1px !important; }
@@ -248,17 +230,13 @@ st.markdown(
         .topbar .chip {
             font-size: 10px !important; padding: 2px 8px !important; margin: 2px !important;
         }
-        /* 选项卡紧凑化（5 个标签窄屏下横向滑动切换） */
         .stTabs [data-baseweb="tab"] { padding: 6px 10px !important; font-size: 13px !important; }
         .stTabs [data-baseweb="tab-list"] { gap: 2px !important; padding: 4px !important; }
-        /* 指标卡缩小 */
         [data-testid="stMetric"] { padding: 10px !important; }
         [data-testid="stMetricValue"], [data-testid="stMetric"] [data-testid="stMetricValue"] {
             font-size: 19px !important;
         }
-        /* 面板标题缩小 */
         .panel-title { font-size: 12px !important; }
-        /* 侧边栏抽屉宽度不超过屏幕 86% */
         section[data-testid="stSidebar"] { max-width: 86vw !important; }
     }
 </style>
@@ -266,7 +244,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---------------------------------------------------------------- 顶部信息条 + 大屏主标题
 _now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 _torch_v = torch.__version__ if torch is not None else "N/A"
 st.markdown(
@@ -292,7 +269,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---------------------------------------------------------------- 数据准备
 if "df" not in st.session_state:
     st.session_state["df"] = generate_demo_data()
 if "meta" not in st.session_state:
@@ -337,10 +313,12 @@ with st.sidebar:
                     index=cols.index(TARGET_COL) if TARGET_COL in cols
                     else len(cols) - 1,
                 )
+                cand_cols = [c for c in cols if c != date_col and c != target_col]
+                default_cols = [c for c in FEATURE_COLS if c in cand_cols]
                 feature_cols = st.multiselect(
                     "特征列",
-                    [c for c in cols if c != date_col and c != target_col],
-                    default=[c for c in cols if c != date_col and c != target_col][:6],
+                    cand_cols,
+                    default=default_cols or cand_cols[:6],
                 )
                 if st.button("加载数据", width='stretch') and feature_cols:
                     cleaned = preprocess(raw, date_col, feature_cols + [target_col])
@@ -369,7 +347,6 @@ df = st.session_state["df"]
 
 tabs = st.tabs(["数据总览", "特征分析", "模型训练", "预测与预警", "报告输出"])
 
-# ---------------------------------------------------------------- 1. 数据总览（大屏布局）
 with tabs[0]:
     st.markdown(
         '<div class="panel-title">运行总览 · DASHBOARD OVERVIEW</div>',
@@ -432,7 +409,6 @@ with tabs[0]:
         )
         st.plotly_chart(fig_h, width='stretch')
 
-# ---------------------------------------------------------------- 2. 特征分析
 with tabs[1]:
     st.markdown(
         '<div class="panel-title">特征与目标相关性 · FEATURE CORRELATION</div>',
@@ -483,7 +459,6 @@ with tabs[1]:
                             margin=dict(l=30, r=15, t=30, b=30), xaxis_title="日期")
         st.plotly_chart(fig_f, width='stretch')
 
-# ---------------------------------------------------------------- 3. 模型训练
 with tabs[2]:
     st.markdown('<div class="panel-title">模型训练配置 · MODEL CONFIG</div>', unsafe_allow_html=True)
     cc = st.columns(4)
@@ -531,7 +506,7 @@ with tabs[2]:
                         st.error("当前环境缺少 PyTorch，无法训练深度学习模型。")
                         st.stop()
                     model_cls = MODEL_REGISTRY[model_choice]
-                    model = model_cls(len(feat), hidden=64, win=window)
+                    model = model_cls(len(feat), hidden=int(hidden), win=window)
                     model, history = train_torch_model(model, X_train, y_train,
                                                        epochs=int(epochs), lr=float(lr),
                                                        batch_size=int(batch))
@@ -611,7 +586,6 @@ with tabs[2]:
             st.plotly_chart(trained["fig_pred"], width='stretch')
         st.plotly_chart(trained["fig_resid"], width='stretch')
 
-# ---------------------------------------------------------------- 4. 预测与预警
 with tabs[3]:
     trained = st.session_state["trained"]
     if trained is None:
@@ -674,7 +648,6 @@ with tabs[3]:
                 unsafe_allow_html=True,
             )
 
-# ---------------------------------------------------------------- 5. 报告输出
 with tabs[4]:
     trained = st.session_state["trained"]
     if trained is None:

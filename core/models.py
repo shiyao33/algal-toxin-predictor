@@ -1,4 +1,4 @@
-"""模型训练模块：PyTorch 深度学习模型（LSTM / GRU / MLP）与 numpy 基线模型"""
+"""模型训练模块：PyTorch 深度学习模型（LSTM / GRU / MLP / TCN）与 numpy 基线模型"""
 
 import numpy as np
 import torch

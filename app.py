@@ -466,10 +466,10 @@ with tabs[2]:
     test_ratio = cc[1].slider("测试集比例", 0.1, 0.4, 0.2, 0.05, key="tr")
     model_choice = cc[2].selectbox(
         "预测模型",
-        ["LSTM", "GRU", "MLP 神经网络", "线性回归（基线）", "历史均值（基线）"],
+        ["LSTM", "GRU", "MLP 神经网络", "TCN 时序卷积", "线性回归（基线）", "历史均值（基线）"],
         key="mc",
     )
-    is_dl = model_choice in ("LSTM", "GRU", "MLP 神经网络")
+    is_dl = model_choice in ("LSTM", "GRU", "MLP 神经网络", "TCN 时序卷积")
     if is_dl:
         epochs = cc[3].slider("训练轮数 Epochs", 20, 200, 80, 10, key="ep")
         cc2 = st.columns(4)
@@ -585,6 +585,11 @@ with tabs[2]:
         else:
             st.plotly_chart(trained["fig_pred"], width='stretch')
         st.plotly_chart(trained["fig_resid"], width='stretch')
+        history = st.session_state.setdefault("model_compare", {})
+        history[trained["name"]] = trained["metrics_test"]
+        if len(history) > 1:
+            st.markdown('<div class="panel-title">多模型指标对比</div>', unsafe_allow_html=True)
+            st.dataframe(pd.DataFrame(history).T, width='stretch')
 
 with tabs[3]:
     trained = st.session_state["trained"]
@@ -593,7 +598,7 @@ with tabs[3]:
     elif "model" not in trained or not isinstance(
         trained["model"], torch.nn.Module if torch else ()
     ):
-        st.info("滚动多步预测支持深度学习模型（LSTM / GRU / MLP），请选择其一重新训练。")
+        st.info("滚动多步预测支持深度学习模型（LSTM / GRU / MLP / TCN），请选择其一重新训练。")
     else:
         fc_days = st.slider("预测未来天数", 1, 30, 14, key="fc")
         threshold = st.slider("预警阈值（μg/L）", 0.5, 5.0, 1.0, 0.1, key="thr")
